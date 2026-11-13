@@ -27,14 +27,14 @@ export const AuthInputField:React.FC<AuthInputFieldProps>=({
 	return (
 		<div className="space-y-1.5">
 			<label
-				className="font-inter text-xs font-semibold text-[#b2c5ff] uppercase tracking-wider block"
+				className="font-inter text-xs font-semibold text-slate-400 block"
 				htmlFor={id}
 			>
 				{label}
 			</label>
 
-			<div className="relative flex items-center bg-[#25293a]/90 rounded-lg border border-white/5 focus-within:border-[#b2c5ff]">
-				<Icon className="w-5 h-5 absolute left-3.5 text-[#8d90a0]"/>
+			<div className="relative flex items-center rounded-lg border border-slate-800 bg-slate-950/60 focus-within:border-slate-500">
+				<Icon className="w-5 h-5 absolute left-3.5 text-slate-500"/>
 				<input
 					id={id}
 					type={type}
@@ -42,7 +42,7 @@ export const AuthInputField:React.FC<AuthInputFieldProps>=({
 					onChange={onChange}
 					placeholder={placeholder}
 					required={required}
-					className="w-full bg-transparent border-none py-3 pl-11 pr-11 focus:ring-0 focus:outline-none text-[#dee1f7] placeholder:text-[#8d90a0]/60 font-inter text-sm"
+					className="w-full bg-transparent border-none py-3 pl-11 pr-11 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-0 font-inter"
 				/>
 				{trailing&&<div className="absolute right-3">{trailing}</div>}
 			</div>

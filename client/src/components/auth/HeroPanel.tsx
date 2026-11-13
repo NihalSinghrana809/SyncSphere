@@ -16,25 +16,25 @@ export const AuthHeroPanel:React.FC<AuthHeroPanelProps>=({
 	icon:Icon,
 })=>{
 	return (
-		<section className="relative w-full lg:w-1/2 min-h-105px overflow-hidden flex flex-col justify-end p-6 sm:p-10 lg:p-16">
-			<div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(178,197,255,0.32),transparent_55%)]"/>
+		<section className="relative flex min-h-105px w-full flex-col justify-end overflow-hidden bg-slate-950 p-6 lg:w-1/2 sm:p-10 lg:p-16">
 			<img
 				alt="Athlete training"
-				className="absolute inset-0 w-full h-full object-cover object-center brightness-90 contrast-105"
+				className="absolute inset-0 h-full w-full object-cover object-center brightness-50"
 				src={imageUrl}
 			/>
+			<div className="absolute inset-0 bg-slate-950/40"/>
 
 			<div className="relative z-10 max-w-xl">
-				<div className="inline-flex items-center gap-2 bg-[#0e1322]/70 border border-white/10 rounded-full px-3 py-1.5 mb-6 text-[10px] uppercase tracking-[0.22em] text-[#b2c5ff] backdrop-blur-md">
+				<div className="mb-6 inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-300">
 					{Icon&&<Icon className="w-3.5 h-3.5"/>}
 					{badgeLabel}
 				</div>
 
-				<h1 className="font-montserrat text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#b2c5ff] tracking-tight leading-[1.08] mb-4 uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+				<h1 className="mb-4 font-montserrat text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
 					{title}
 				</h1>
 
-				<p className="font-inter text-base sm:text-lg text-[#e4e7f7] leading-relaxed max-w-lg drop-shadow-md">
+				<p className="max-w-lg font-inter text-base leading-relaxed text-slate-300 sm:text-lg">
 					{subtitle}
 				</p>
 			</div>

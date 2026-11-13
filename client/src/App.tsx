@@ -23,10 +23,10 @@ export default function App() {
 	}=useSyncSphereApp();
 
 	return (
-		<div className="min-h-screen flex flex-col bg-[#0e1322] text-[#dee1f7] selection:bg-[#b2c5ff]/30 selection:text-white">
+		<div className="min-h-screen flex flex-col bg-[#0B0F17] text-slate-200 selection:bg-slate-700 selection:text-white">
 			{toastMessage&&(
-				<div className="fixed top-20 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#161b2b] border border-[#b2c5ff]/40 text-[#dee1f7] text-xs font-semibold shadow-2xl animate-fade-in backdrop-blur-xl">
-					<CheckCircle2 className="w-4 h-4 text-[#10b981]"/>
+				<div className="fixed top-20 right-6 z-50 flex items-center gap-2.5 rounded-lg border border-slate-800 bg-slate-900 px-4 py-3 text-xs font-semibold text-slate-200 animate-fade-in">
+					<CheckCircle2 className="w-4 h-4 text-emerald-400"/>
 					<span>{toastMessage}</span>
 				</div>
 			)}

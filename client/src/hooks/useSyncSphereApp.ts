@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import {useLocation, useNavigate} from "react-router-dom";
 import {clearAuthSession, setSession, setUser} from "../features/authSlice";
 import {useUIStore} from "../features/uiStore";
@@ -27,6 +27,8 @@ export const useSyncSphereApp=()=>{
 	const navigate=useNavigate();
 	const location=useLocation();
 	const dispatch=useAppDispatch();
+	const hasStartedSessionRestore=useRef(false);
+	const initialPathname=useRef(location.pathname);
 	const [isRestoringSession,setIsRestoringSession]=useState(true);
 	const user=useAppSelector((state)=>state.auth.user);
 	const token=useAppSelector((state)=>state.auth.token);
@@ -68,6 +70,9 @@ export const useSyncSphereApp=()=>{
 	}, [dispatch,setCurrentView]);
 
 	useEffect(()=>{
+		if(hasStartedSessionRestore.current) return;
+		hasStartedSessionRestore.current=true;
+
 		const restoreSession=async()=>{
 			const token=sessionStorage.getItem(AUTH_TOKEN_KEY);
 			if(!token){
@@ -79,7 +84,9 @@ export const useSyncSphereApp=()=>{
 				const response=await getCurrentUser(token);
 				const authenticatedUser=buildProfile(response.user);
 				dispatch(setSession({token,user:authenticatedUser}));
-				setCurrentView("dashboard");
+				if(initialPathname.current==="/"){
+					setCurrentView("dashboard");
+				}
 			}
 			catch{
 				sessionStorage.removeItem(AUTH_TOKEN_KEY);

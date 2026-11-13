@@ -1,22 +1,8 @@
 import {DashboardView} from "../components/dashboard/DashboardView";
-import type {UserProfile} from "../types/UserProfile";
+import type {DashboardViewProps} from "../components/dashboard/DashboardView";
 
-interface DashboardPageProps {
-	user: UserProfile;
-	onLogout: ()=> void;
-	onReturnToLogin: ()=> void;
-}
+export type DashboardPageProps=DashboardViewProps;
 
-export const DashboardPage=({
-	user,
-	onLogout,
-	onReturnToLogin,
-}:DashboardPageProps)=>(
-	<DashboardView
-		user={user}
-		onLogout={onLogout}
-		onReturnToLogin={onReturnToLogin}
-	/>
-);
+export const DashboardPage=(props:DashboardPageProps)=><DashboardView {...props}/>;
 
 export default DashboardPage;
