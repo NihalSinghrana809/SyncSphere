@@ -8,13 +8,11 @@ import type {UserProfile} from "../types/UserProfile";
 
 interface LoginPageProps{
 	onLoginSuccess:(user:UserProfile,token?:string)=>void;
-	onNavigateToSignUp:()=>void;
 	onOpenForgotPassword:()=>void;
 }
 
 export const LoginPage=({
 	onLoginSuccess,
-	onNavigateToSignUp,
 	onOpenForgotPassword,
 }:LoginPageProps)=> {
 	const [email,setEmail]=useState("");
@@ -71,7 +69,6 @@ export const LoginPage=({
 				onEmailChange={setEmail}
 				onPasswordChange={setPassword}
 				onSubmit={handleSubmit}
-				onNavigateToSignUp={onNavigateToSignUp}
 				onOpenForgotPassword={onOpenForgotPassword}
 			/>
 		</main>

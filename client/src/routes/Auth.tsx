@@ -16,7 +16,6 @@ interface AppRoutesProps {
 	onProfileUpdated:(user:UserProfile)=>void;
 	onReturnToLogin:()=>void;
 	onOpenForgotPassword:()=>void;
-	onNavigateToSignUp:()=>void;
 	onNavigateToLogin:()=>void;
 }
 
@@ -30,7 +29,6 @@ export const AppRoutes=({
 	onProfileUpdated,
 	onReturnToLogin,
 	onOpenForgotPassword,
-	onNavigateToSignUp,
 	onNavigateToLogin,
 }:AppRoutesProps)=>{
 	return (
@@ -41,7 +39,6 @@ export const AppRoutes=({
 				element={
 					<LoginPage
 						onLoginSuccess={onLoginSuccess}
-						onNavigateToSignUp={onNavigateToSignUp}
 						onOpenForgotPassword={onOpenForgotPassword}
 					/>
 				}

@@ -19,13 +19,12 @@ export const AuthHeroPanel:React.FC<AuthHeroPanelProps>=({
 		<section className="relative flex min-h-105px w-full flex-col justify-end overflow-hidden bg-slate-950 p-6 lg:w-1/2 sm:p-10 lg:p-16">
 			<img
 				alt="Athlete training"
-				className="absolute inset-0 h-full w-full object-cover object-center brightness-50"
+				className="absolute inset-0 h-full w-full object-cover object-center"
 				src={imageUrl}
 			/>
-			<div className="absolute inset-0 bg-slate-950/40"/>
 
-			<div className="relative z-10 max-w-xl">
-				<div className="mb-6 inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-xs font-medium text-slate-300">
+			<div className="relative z-10 max-w-xl drop-shadow-lg">
+				<div className="mb-6 inline-flex items-center gap-2 rounded-md border border-white/30 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-white">
 					{Icon&&<Icon className="w-3.5 h-3.5"/>}
 					{badgeLabel}
 				</div>
@@ -34,7 +33,7 @@ export const AuthHeroPanel:React.FC<AuthHeroPanelProps>=({
 					{title}
 				</h1>
 
-				<p className="max-w-lg font-inter text-base leading-relaxed text-slate-300 sm:text-lg">
+				<p className="max-w-lg font-inter text-base leading-relaxed text-white sm:text-lg">
 					{subtitle}
 				</p>
 			</div>

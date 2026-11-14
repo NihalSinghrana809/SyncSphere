@@ -156,7 +156,6 @@ export const useSyncSphereApp=()=>{
 		handleLogout,
 		handleProfileUpdated,
 		onReturnToLogin:handleReturnToLogin,
-		onNavigateToSignUp:()=>setCurrentView("signup"),
 		onNavigateToLogin:()=>setCurrentView("login"),
 	};
 };
