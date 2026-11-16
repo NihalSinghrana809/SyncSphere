@@ -2,16 +2,16 @@
 	"name": "server",
 	"version": "1.0.0",
 	"description": "",
-	"main": "index.ts",
+	"main": "src/server.ts",
 	"scripts": {
-		"dev": "tsx watch index.ts"
+		"dev": "tsx watch src/server.ts"
 	},
 	"nodemonConfig": {
 		"watch": [
 			"."
 		],
 		"ext": "ts,json",
-		"exec": "tsx index.ts"
+		"exec": "tsx src/server.ts"
 	},
 	"keywords": [],
 	"author": "Nihal Singh Rana",

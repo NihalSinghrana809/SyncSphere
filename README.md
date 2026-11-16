@@ -98,21 +98,29 @@ Registration expects `username`, `email`, and `password`. Login expects `email` 
 SyncSphere/
 ├── client/
 │   └── src/
-│       ├── api/           # Profile API functions
-│       ├── components/    # Authentication, dashboard, and profile UI
-│       ├── features/      # Authentication and UI state
-│       ├── hooks/         # Application and profile hooks
-│       ├── pages/         # Login, signup, dashboard, and profile pages
-│       └── routes/        # Frontend route definitions
+│       ├── app/           # App shell, providers, and router
+│       ├── components/    # Common, UI, navigation, and feedback components
+│       ├── constants/     # Shared constants
+│       ├── features/      # Auth, users, and dashboard feature modules
+│       ├── hooks/         # Application hooks
+│       ├── layouts/       # Main and authentication layouts
+│       ├── services/      # API client, interceptors, and storage helpers
+│       ├── store/         # Redux store and UI state
+│       ├── styles/        # Global styles
+│       ├── types/         # Shared TypeScript types
+│       └── utils/         # Shared utilities
 ├── server/
-│   ├── index.ts           # Express application entry point
-│   └── src/
-│       ├── config/        # Database connection
-│       ├── controllers/   # HTTP handlers
-│       ├── middleware/    # Authentication middleware
-│       ├── models/        # Mongoose models
-│       ├── routes/        # API route definitions
-│       └── services/      # Authentication and user services
+│   ├── src/
+│   │   ├── config/        # Environment, database, and logging setup
+│   │   ├── constants/     # Shared constants
+│   │   ├── middleware/    # Authentication, validation, and error handling
+│   │   ├── modules/       # Feature modules (auth, users)
+│   │   ├── routes/        # API router composition
+│   │   ├── utils/         # Shared utilities
+│   │   ├── app.ts         # Express application
+│   │   └── server.ts      # HTTP server startup
+│   ├── package.json
+│   └── tsconfig.json
 ├── LICENSE
 └── README.md
 ```

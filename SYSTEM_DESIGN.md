@@ -1429,19 +1429,21 @@ Recommended policies:
 
 ## 10.1 API Versioning
 
-Use:
+Use unversioned REST API endpoints:
 
 ```text
-/api/v1
+/api
 ```
 
 Example:
 
 ```text
-GET /api/v1/activities
+GET /api/activities
 ```
 
-Breaking API changes should use a new version.
+All API endpoints should follow the `/api/...` convention.
+
+If a breaking API change is introduced in the future, versioning can be added when required.
 
 ## 10.2 Standard Response Format
 
@@ -1449,10 +1451,10 @@ Successful response:
 
 ```json
 {
-    "success":true,
-    "message":"Request completed successfully",
-    "data":{},
-    "meta":null
+ "success":true,
+ "message":"Request completed successfully",
+ "data":{},
+ "meta":null
 }
 ```
 
@@ -1460,12 +1462,12 @@ Error response:
 
 ```json
 {
-    "success":false,
-    "message":"Validation failed",
-    "error":{
-        "code":"VALIDATION_ERROR",
-        "details":[]
-    }
+ "success":false,
+ "message":"Validation failed",
+ "error":{
+  "code":"VALIDATION_ERROR",
+  "details":[]
+ }
 }
 ```
 
@@ -1473,47 +1475,47 @@ Avoid exposing internal stack traces or database details.
 
 ## 10.3 Authentication APIs
 
-The following are proposed versioned API contracts. Existing route names must be verified before implementation.
+The following are proposed API contracts.
 
 | Method | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
-| POST | `/api/v1/auth/register` | Register user | Public |
-| POST | `/api/v1/auth/login` | Authenticate user | Public |
-| POST | `/api/v1/auth/refresh` | Refresh credentials | Refresh session |
-| POST | `/api/v1/auth/logout` | Terminate session | Authenticated |
-| POST | `/api/v1/auth/forgot-password` | Request reset | Public |
-| POST | `/api/v1/auth/reset-password` | Reset password | Reset token |
+| POST | `/api/auth/register` | Register user | Public |
+| POST | `/api/auth/login` | Authenticate user | Public |
+| POST | `/api/auth/refresh` | Refresh credentials | Refresh session |
+| POST | `/api/auth/logout` | Terminate session | Authenticated |
+| POST | `/api/auth/forgot-password` | Request reset | Public |
+| POST | `/api/auth/reset-password` | Reset password | Reset token |
 
 ## 10.4 User APIs
 
 | Method | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
-| GET | `/api/v1/users/me` | Current user | Authenticated |
-| PATCH | `/api/v1/users/me` | Update current user | Authenticated |
-| DELETE | `/api/v1/users/me` | Delete account | Authenticated |
-| GET | `/api/v1/users/:username` | Retrieve public profile | Privacy-controlled |
-| GET | `/api/v1/users` | Discover users | Authenticated |
+| GET | `/api/users/me` | Current user | Authenticated |
+| PATCH | `/api/users/me` | Update current user | Authenticated |
+| DELETE | `/api/users/me` | Delete account | Authenticated |
+| GET | `/api/users/:username` | Retrieve public profile | Privacy-controlled |
+| GET | `/api/users` | Discover users | Authenticated |
 
 ## 10.5 Activity APIs
 
 | Method | Endpoint | Purpose | Access |
 | --- | --- | --- | --- |
-| POST | `/api/v1/activities` | Create activity | Authenticated |
-| GET | `/api/v1/activities` | List activities | Authenticated |
-| GET | `/api/v1/activities/:id` | Retrieve activity | Authorized |
-| PATCH | `/api/v1/activities/:id` | Update activity | Owner |
-| DELETE | `/api/v1/activities/:id` | Delete activity | Owner |
+| POST | `/api/activities` | Create activity | Authenticated |
+| GET | `/api/activities` | List activities | Authenticated |
+| GET | `/api/activities/:id` | Retrieve activity | Authorized |
+| PATCH | `/api/activities/:id` | Update activity | Owner |
+| DELETE | `/api/activities/:id` | Delete activity | Owner |
 
 ### Create Activity Request
 
 ```json
 {
-    "type":"running",
-    "title":"Morning Run",
-    "distanceMeters":5000,
-    "durationSeconds":1500,
-    "startedAt":"2026-11-14T05:30:00.000Z",
-    "visibility":"followers"
+ "type":"running",
+ "title":"Morning Run",
+ "distanceMeters":5000,
+ "durationSeconds":1500,
+ "startedAt":"2026-11-14T05:30:00.000Z",
+ "visibility":"followers"
 }
 ```
 
@@ -1530,19 +1532,19 @@ Validation:
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/v1/activities/stats` | Activity summary |
-| GET | `/api/v1/activities/stats/weekly` | Weekly statistics |
-| GET | `/api/v1/activities/stats/monthly` | Monthly statistics |
-| GET | `/api/v1/activities/records` | Personal records |
+| GET | `/api/activities/stats` | Activity summary |
+| GET | `/api/activities/stats/weekly` | Weekly statistics |
+| GET | `/api/activities/stats/monthly` | Monthly statistics |
+| GET | `/api/activities/records` | Personal records |
 
 ## 10.7 GPS APIs
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| POST | `/api/v1/activities/:id/route` | Submit GPS route |
-| GET | `/api/v1/activities/:id/route` | Retrieve route |
-| POST | `/api/v1/activities/:id/gpx/import` | Import GPX |
-| GET | `/api/v1/activities/:id/gpx/export` | Export GPX |
+| POST | `/api/activities/:id/route` | Submit GPS route |
+| GET | `/api/activities/:id/route` | Retrieve route |
+| POST | `/api/activities/:id/gpx/import` | Import GPX |
+| GET | `/api/activities/:id/gpx/export` | Export GPX |
 
 These endpoints are proposed.
 
@@ -1550,15 +1552,15 @@ These endpoints are proposed.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| POST | `/api/v1/users/:id/follow` | Follow user |
-| DELETE | `/api/v1/users/:id/follow` | Unfollow user |
-| GET | `/api/v1/users/:id/followers` | Retrieve followers |
-| GET | `/api/v1/users/:id/following` | Retrieve following |
-| POST | `/api/v1/activities/:id/likes` | Like activity |
-| DELETE | `/api/v1/activities/:id/likes` | Remove like |
-| POST | `/api/v1/activities/:id/comments` | Add comment |
-| GET | `/api/v1/activities/:id/comments` | List comments |
-| DELETE | `/api/v1/comments/:id` | Delete own comment |
+| POST | `/api/users/:id/follow` | Follow user |
+| DELETE | `/api/users/:id/follow` | Unfollow user |
+| GET | `/api/users/:id/followers` | Retrieve followers |
+| GET | `/api/users/:id/following` | Retrieve following |
+| POST | `/api/activities/:id/likes` | Like activity |
+| DELETE | `/api/activities/:id/likes` | Remove like |
+| POST | `/api/activities/:id/comments` | Add comment |
+| GET | `/api/activities/:id/comments` | List comments |
+| DELETE | `/api/comments/:id` | Delete own comment |
 
 All social endpoints are proposed future functionality.
 
@@ -1566,27 +1568,27 @@ All social endpoints are proposed future functionality.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/v1/feed` | Personalized activity feed |
-| GET | `/api/v1/feed/explore` | Public activity discovery |
+| GET | `/api/feed` | Personalized activity feed |
+| GET | `/api/feed/explore` | Public activity discovery |
 
 ## 10.10 Notification APIs
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/v1/notifications` | Retrieve notifications |
-| PATCH | `/api/v1/notifications/:id/read` | Mark as read |
-| PATCH | `/api/v1/notifications/read-all` | Mark all as read |
-| DELETE | `/api/v1/notifications/:id` | Delete notification |
+| GET | `/api/notifications` | Retrieve notifications |
+| PATCH | `/api/notifications/:id/read` | Mark as read |
+| PATCH | `/api/notifications/read-all` | Mark all as read |
+| DELETE | `/api/notifications/:id` | Delete notification |
 
 ## 10.11 Challenge APIs
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| POST | `/api/v1/challenges` | Create challenge |
-| GET | `/api/v1/challenges` | List challenges |
-| GET | `/api/v1/challenges/:id` | Retrieve challenge |
-| POST | `/api/v1/challenges/:id/join` | Join challenge |
-| GET | `/api/v1/challenges/:id/leaderboard` | Retrieve leaderboard |
+| POST | `/api/challenges` | Create challenge |
+| GET | `/api/challenges` | List challenges |
+| GET | `/api/challenges/:id` | Retrieve challenge |
+| POST | `/api/challenges/:id/join` | Join challenge |
+| GET | `/api/challenges/:id/leaderboard` | Retrieve leaderboard |
 
 These are future endpoints.
 
@@ -1597,19 +1599,19 @@ Use cursor-based pagination for large activity feeds.
 Example:
 
 ```text
-GET /api/v1/activities?limit=20&cursor=next_cursor
+GET /api/activities?limit=20&cursor=next_cursor
 ```
 
 Response:
 
 ```json
 {
-    "success":true,
-    "data":[],
-    "meta":{
-        "nextCursor":"next_cursor",
-        "hasMore":true
-    }
+ "success":true,
+ "data":[],
+ "meta":{
+  "nextCursor":"next_cursor",
+  "hasMore":true
+ }
 }
 ```
 
@@ -1646,7 +1648,6 @@ All query parameters must be validated.
 | 500 | Internal server error |
 | 503 | Service unavailable |
 
----
 
 # 11. Authentication and Security
 

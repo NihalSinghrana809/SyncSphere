@@ -1,12 +1,16 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import {useLocation, useNavigate} from "react-router-dom";
-import {clearAuthSession, setSession, setUser} from "../features/authSlice";
-import {useUIStore} from "../features/uiStore";
-import {getCurrentUser} from "../lib/api";
-import {useAppDispatch, useAppSelector} from "./redux";
+import {clearAuthSession, setSession, setUser} from "../features/auth/store/authSlice";
+import {getCurrentUser} from "../features/auth/services/auth.service";
+import {
+	clearStoredAuthToken,
+	getStoredAuthToken,
+	setStoredAuthToken,
+} from "../services/storage/session";
+import {useUIStore} from "../store/uiStore";
+import type {AppView} from "../types/navigation";
 import type {UserProfile} from "../types/UserProfile";
-
-const AUTH_TOKEN_KEY="SyncSphere";
+import {useAppDispatch, useAppSelector} from "./redux";
 
 const buildProfile=(
 	user:{username?:string;email:string},
@@ -16,7 +20,7 @@ const buildProfile=(
 	username:user.username||"",
 });
 
-const getCurrentView=(pathname:string):"login"|"signup"|"dashboard"|"profile"=>{
+const getCurrentView=(pathname:string):AppView=>{
 	if(pathname==="/signup") return "signup";
 	if(pathname==="/dashboard") return "dashboard";
 	if(pathname==="/profile") return "profile";
@@ -40,7 +44,7 @@ export const useSyncSphereApp=()=>{
 	const currentView=getCurrentView(location.pathname);
 
 	const setCurrentView=useCallback(
-		(view:"login"|"signup"|"dashboard"|"profile")=>{
+		(view:AppView)=>{
 			const nextRoute=
 				view==="login"
 					? "/"
@@ -56,7 +60,7 @@ export const useSyncSphereApp=()=>{
 
 	const persistSession=useCallback(
 		(token:string,authenticatedUser:UserProfile)=>{
-			sessionStorage.setItem(AUTH_TOKEN_KEY,token);
+			setStoredAuthToken(token);
 			dispatch(setSession({token,user:authenticatedUser}));
 			setCurrentView("dashboard");
 		},
@@ -64,7 +68,7 @@ export const useSyncSphereApp=()=>{
 	);
 
 	const clearSession=useCallback(()=>{
-		sessionStorage.removeItem(AUTH_TOKEN_KEY);
+		clearStoredAuthToken();
 		dispatch(clearAuthSession());
 		setCurrentView("login");
 	}, [dispatch,setCurrentView]);
@@ -74,7 +78,7 @@ export const useSyncSphereApp=()=>{
 		hasStartedSessionRestore.current=true;
 
 		const restoreSession=async()=>{
-			const token=sessionStorage.getItem(AUTH_TOKEN_KEY);
+			const token=getStoredAuthToken();
 			if(!token){
 				setIsRestoringSession(false);
 				return;
@@ -89,7 +93,7 @@ export const useSyncSphereApp=()=>{
 				}
 			}
 			catch{
-				sessionStorage.removeItem(AUTH_TOKEN_KEY);
+				clearStoredAuthToken();
 				dispatch(clearAuthSession());
 			}finally{
 				setIsRestoringSession(false);
