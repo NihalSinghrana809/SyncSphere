@@ -2,15 +2,11 @@ import {useCallback, useEffect, useRef, useState} from "react";
 import {useLocation, useNavigate} from "react-router-dom";
 import {clearAuthSession, setSession, setUser} from "../features/auth/store/authSlice";
 import {getCurrentUser} from "../features/auth/services/auth.service";
-import {
-	clearStoredAuthToken,
-	getStoredAuthToken,
-	setStoredAuthToken,
-} from "../services/storage/session";
+import {clearStoredAuthToken,getStoredAuthToken,setStoredAuthToken} from "../services/storage/session";
 import {useUIStore} from "../store/uiStore";
 import type {AppView} from "../types/navigation";
 import type {UserProfile} from "../types/UserProfile";
-import {useAppDispatch, useAppSelector} from "./redux";
+import {useAppDispatch,useAppSelector} from "./redux";
 
 const buildProfile=(
 	user:{username?:string;email:string},
@@ -107,22 +103,21 @@ export const useSyncSphereApp=()=>{
 		(loggedInUser:UserProfile,token?:string)=>{
 			if(token){
 				persistSession(token,loggedInUser);
-			}else{
+			}
+			else{
 				dispatch(setUser(loggedInUser));
 			}
 			setCurrentView("dashboard");
-			showToast(
-				`Welcome back, ${loggedInUser.name}.Telemetry synchronized.`,
-			);
 		},
-		[dispatch,persistSession,setCurrentView,showToast],
+		[dispatch,persistSession,setCurrentView],
 	);
 
 	const handleSignUpSuccess=useCallback(
 		(newUser:UserProfile,token?:string)=>{
 			if(token){
 				persistSession(token,newUser);
-			}else{
+			}
+			else{
 				dispatch(setUser(newUser));
 			}
 			setCurrentView("dashboard");
@@ -136,7 +131,7 @@ export const useSyncSphereApp=()=>{
 	const handleLogout=useCallback(()=>{
 		clearSession();
 		showToast("Logged out of telemetry session.");
-	}, [clearSession, showToast]);
+	}, [clearSession,showToast]);
 
 	const handleProfileUpdated=useCallback((updatedUser:UserProfile)=>{
 		dispatch(setUser(updatedUser));

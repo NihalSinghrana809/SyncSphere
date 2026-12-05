@@ -26,7 +26,7 @@ export const ProfileStatusCard=({
 		<button
 			type="button"
 			onClick={onRetry}
-			className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500"
+			className="mt-5 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-slate-500"
 		>
 			Retry
 		</button>

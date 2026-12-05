@@ -55,7 +55,7 @@ export const ProfileForm=({
 				</p>
 			</div>
 			{!editing&&(
-				<button type="button" onClick={onStartEditing} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500">
+				<button type="button" onClick={onStartEditing} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-slate-500">
 					<Edit3 className="h-4 w-4"/>
 					Edit
 				</button>
@@ -130,8 +130,8 @@ export const ProfileForm=({
 					</label>
 				</div>
 				<div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center">
-					<button type="button" onClick={onCancel} className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500">Cancel</button>
-					<button type="submit" disabled={!isDirty||!isValid||isSaving} className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500 disabled:cursor-not-allowed disabled:opacity-50">
+					<button type="button" onClick={onCancel} className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-slate-500">Cancel</button>
+					<button type="submit" disabled={!isDirty||!isValid||isSaving} className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-slate-500 disabled:cursor-not-allowed disabled:opacity-50">
 						{isSaving?"Saving…":"Save changes"}
 					</button>
 				</div>
@@ -139,7 +139,7 @@ export const ProfileForm=({
 			:<dl className="grid gap-5 sm:grid-cols-2">
 				<div>
 					<dt className="text-xs font-medium text-slate-500">Name</dt>
-					<dd className="mt-2 break-words text-sm text-slate-800">{profile.name}</dd>
+					<dd className="mt-2 wrap-break-words text-sm text-slate-800">{profile.name}</dd>
 				</div>
 				<div>
 					<dt className="text-xs font-medium text-slate-500">Username</dt>
@@ -147,11 +147,11 @@ export const ProfileForm=({
 				</div>
 				<div className="sm:col-span-2">
 					<dt className="text-xs font-medium text-slate-500">Bio</dt>
-					<dd className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-800">{profile.bio||"No bio added."}</dd>
+					<dd className="mt-2 whitespace-pre-wrap wrap-break-words text-sm text-slate-800">{profile.bio||"No bio added."}</dd>
 				</div>
 				<div>
 					<dt className="text-xs font-medium text-slate-500">Location</dt>
-					<dd className="mt-2 break-words text-sm text-slate-800">{profile.location||"Not specified"}</dd>
+					<dd className="mt-2 wrap-break-words text-sm text-slate-800">{profile.location||"Not specified"}</dd>
 				</div>
 				<div>
 					<dt className="text-xs font-medium text-slate-500">Date of birth</dt>

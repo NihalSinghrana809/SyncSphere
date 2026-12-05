@@ -11,7 +11,7 @@ export const PublicProfileCard=({profile}:PublicProfileCardProps)=>(
 	<main className="mx-auto w-full max-w-4xl grow px-4 py-8 sm:px-8 sm:py-12">
 		<Link
 			to="/profile"
-			className="mb-6 inline-flex rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-500"
+			className="mb-6 inline-flex rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-500 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-slate-500"
 		>
 			Back
 		</Link>
@@ -24,15 +24,15 @@ export const PublicProfileCard=({profile}:PublicProfileCardProps)=>(
 					}
 				</div>
 				<div className="min-w-0">
-					<h1 className="break-words font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{profile.name}</h1>
+					<h1 className="wrap-break-words font-montserrat text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{profile.name}</h1>
 					<p className="mt-2 break-all text-sm text-slate-600">@{profile.username}</p>
 				</div>
 			</div>
-			<p className="mt-8 whitespace-pre-wrap break-words text-sm leading-7 text-slate-800">{profile.bio||"No bio added."}</p>
+			<p className="mt-8 whitespace-pre-wrap wrap-break-words text-sm leading-7 text-slate-800">{profile.bio||"No bio added."}</p>
 			<dl className="mt-8 grid gap-5 border-t border-slate-200 pt-6 sm:grid-cols-2">
 				<div>
 					<dt className="text-xs font-medium text-slate-500">Location</dt>
-					<dd className="mt-2 flex items-center gap-2 break-words text-sm text-slate-800">
+					<dd className="mt-2 flex items-center gap-2 wrap-break-words text-sm text-slate-800">
 						{profile.location&&<MapPin className="h-4 w-4 shrink-0 text-slate-500"/>}
 						{profile.location||"Not specified"}
 					</dd>

@@ -1,8 +1,8 @@
 import React from "react";
-import {Menu, Activity} from "lucide-react";
+import {Menu,Activity} from "lucide-react";
 import type {AppView} from "../../types/navigation";
 
-interface NavbarProps {
+interface NavbarProps{
 	currentView: AppView;
 	isAuthenticated:boolean;
 	setCurrentView: (view:AppView)=>void;
