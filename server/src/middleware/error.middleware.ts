@@ -1,6 +1,6 @@
 import type {NextFunction,Request,Response} from "express";
-import { logger } from "../config/logger.js";
-import { HttpError } from "../utils/errors.util.js";
+import {logger} from "../config/logger.js";
+import {HttpError} from "../utils/errors.util.js";
 
 export const errorMiddleware=(error:unknown,_req:Request,res:Response,next:NextFunction)=>{
 	if(res.headersSent){
