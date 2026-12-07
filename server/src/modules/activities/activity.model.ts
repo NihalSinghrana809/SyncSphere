@@ -60,7 +60,7 @@ const activitySchema=new Schema<IActivity>({
 	timestamps:true
 });
 
-activitySchema.index({userId:1,startedAt:-1});
+activitySchema.index({userId:1,startedAt:-1,_id:-1});
 activitySchema.index({visibility:1,startedAt:-1});
 
 const Activity=model<IActivity>("Activity",activitySchema);

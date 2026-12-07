@@ -36,5 +36,11 @@ export const updateActivitySchema=z.object({
 	}
 );
 
+export const activityPaginationSchema=z.object({
+	limit: z.coerce.number().int().min(1).max(50).default(5),
+	cursor: z.string().optional()
+});
+
+export type ActivityPaginationInput=z.infer<typeof activityPaginationSchema>;
 export type CreateActivityInput=z.infer<typeof createActivitySchema>;
 export type UpdateActivityInput=z.infer<typeof updateActivitySchema>;

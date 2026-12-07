@@ -17,3 +17,8 @@ export interface IActivity{
 	createdAt:Date;
 	updatedAt:Date;
 }
+
+export interface ActivityCursor{
+	startedAt:Date;
+	id:Types.ObjectId;
+}

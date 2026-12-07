@@ -1,6 +1,7 @@
 import type {Response,NextFunction} from "express";
 import type {CustomRequest} from "../auth/auth.types.js";
 import activityService from "./activity.service.js";
+import {activityPaginationSchema} from "./activity.validation.js";
 
 const parseActivityId=(req:CustomRequest):string|null=>{
 	const id=req.params.id;
@@ -50,12 +51,29 @@ const getUserActivities=async(
 			return;
 		}
 
-		const activities=await activityService.getMyActivities(req.user.id);
+		const parsed=activityPaginationSchema.safeParse(req.query);
+
+		if(!parsed.success){
+			res.status(400).json({
+				success:false,
+				message:parsed.error.issues[0]?.message??"Invalid pagination parameters"
+			});
+			return;
+		}
+
+		const {limit,cursor}=parsed.data;
+
+		const result=await activityService.getMyActivities({
+			userId:req.user.id,
+			limit,
+			cursor
+		});
 
 		res.status(200).json({
 			success:true,
 			message:"Activities retrieved successfully",
-			data:activities
+			data:result.activities,
+			pagination:result.pagination
 		});
 	}catch(error){
 		next(error);
@@ -77,6 +95,7 @@ const getActivityById=async(
 		}
 
 		const id=parseActivityId(req);
+
 		if(!id){
 			res.status(400).json({
 				success:false,
@@ -115,6 +134,7 @@ const updateActivity=async(
 		}
 
 		const id=parseActivityId(req);
+
 		if(!id){
 			res.status(400).json({
 				success:false,
@@ -154,6 +174,7 @@ const deleteActivity=async(
 		}
 
 		const id=parseActivityId(req);
+
 		if(!id){
 			res.status(400).json({
 				success:false,

@@ -1,6 +1,6 @@
-import type {Types,HydratedDocument} from "mongoose";
+import type {QueryFilter,Types,HydratedDocument} from "mongoose";
 import Activity from "./activity.model.js";
-import type {IActivity} from "./activity.types.js";
+import type {ActivityCursor,IActivity} from "./activity.types.js";
 import type {CreateActivityInput,UpdateActivityInput} from "./activity.validation.js";
 
 const create=async(
@@ -52,12 +52,33 @@ const deleteById=async(
 	return Activity.findOneAndDelete({_id:id,userId});
 };
 
+const findPaginatedByUserId=async(
+	userId:Types.ObjectId,
+	limit:number,
+	cursor?:ActivityCursor
+):Promise<HydratedDocument<IActivity>[]>=>{
+	const filter:QueryFilter<IActivity>={userId};
+	if(cursor){
+		filter.$or=[
+			{startedAt:{$lt:cursor.startedAt}},
+			{
+				startedAt:cursor.startedAt,
+				_id:{$lt:cursor.id}
+			}
+		];
+	}
+	return Activity.find(filter)
+		.sort({startedAt:-1,_id:-1})
+		.limit(limit+1);
+};
+
 const activityRepository={
 	create,
 	findById,
 	findAllByUserId,
 	updateById,
-	deleteById
+	deleteById,
+	findPaginatedByUserId
 };
 
 export default activityRepository;
