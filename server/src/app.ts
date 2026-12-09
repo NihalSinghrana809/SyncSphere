@@ -23,7 +23,9 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser());
 
 app.get("/",(_req,res)=>{
-	res.json({status:"ok"});
+	res.json({
+		status:"ok"
+	});
 });
 
 app.use("/api",apiRouter);
